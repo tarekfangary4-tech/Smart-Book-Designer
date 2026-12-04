@@ -4,9 +4,13 @@ import ReactDOM from 'react-dom/client';
 import App from './App';
 import './style.css';
 
-ReactDOM.createRoot(
-  document.getElementById('root')!
-).render(
+const rootElement = document.getElementById('root');
+
+if (!rootElement) {
+  throw new Error('لم يتم العثور على عنصر التطبيق');
+}
+
+ReactDOM.createRoot(rootElement).render(
   <React.StrictMode>
     <App />
   </React.StrictMode>
